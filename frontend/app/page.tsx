@@ -90,7 +90,6 @@ export default function Home() {
                       <div>
                         <p className="text-sm text-muted">My role</p>
                         <p>{pj.role}</p>
-                        {pj.technologies.length > 0 && <p className="mt-2 text-sm text-muted">{pj.technologies.join(', ')}</p>}
                       </div>
                       <span className="inline-flex items-center gap-1 text-sm font-medium text-accent">View details <ArrowUpRight size={16} /></span>
                     </a>

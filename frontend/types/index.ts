@@ -6,7 +6,7 @@ export type SocialLink = { platform: string; url: string };
 export type ProjectImage = { id: number; image_url: string; caption: string | null };
 export type Project = {
   id: number; slug: string; title: string; subtitle: string | null; description: string; role: string;
-  technologies: string[]; features: string[]; github_url: string | null; demo_url: string | null;
+  features: string[]; github_url: string | null; demo_url: string | null;
   sort_order: number; images: ProjectImage[];
 };
 export type Certification = {

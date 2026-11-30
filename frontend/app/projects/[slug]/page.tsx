@@ -22,12 +22,8 @@ export default async function ProjectPage({ params }: { params: { slug: string }
       {p.subtitle && <p className="mt-2 text-lg text-muted">{p.subtitle}</p>}
       <p className="mt-8 max-w-prose whitespace-pre-line leading-relaxed">{p.description}</p>
 
-      <dl className="mt-10 grid gap-8 border-y border-line py-8 sm:grid-cols-2">
+      <dl className="mt-10 border-y border-line py-8">
         <div><dt className="text-sm text-muted">My role</dt><dd className="mt-1">{p.role}</dd></div>
-        <div>
-          <dt className="text-sm text-muted">Technologies</dt>
-          <dd className="mt-1">{p.technologies.length ? p.technologies.join(', ') : <span className="text-muted">To be added</span>}</dd>
-        </div>
       </dl>
 
       {p.features.length > 0 && (

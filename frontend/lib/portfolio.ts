@@ -26,7 +26,6 @@ export const projects: Project[] = [
     description:
       "An academic capstone project designed to help teachers and parents monitor students' academic performance, grades, attendance, and school-related communication.",
     role: 'System Developer (development and documentation)',
-    technologies: ['Flutter', 'Dart', 'PHP', 'MySQL'],
     features: [
       'Academic grade monitoring',
       'Attendance monitoring',
@@ -51,7 +50,6 @@ export const projects: Project[] = [
     description:
       'An academic project focused on hotel booking management and database-driven operations. I built the frontend interface, designed the database for hotel information, room details, customer records and booking transactions, and connected the two.',
     role: 'Frontend Developer / Database Developer',
-    technologies: ['MySQL'],
     features: [
       'Database design and management',
       'Frontend implementation',
@@ -71,7 +69,6 @@ export const projects: Project[] = [
     description:
       'An academic project developed for financial tracking and management for the BU Polangui CSC. I prepared and organized the project documentation.',
     role: 'Project Documentation',
-    technologies: [],
     features: ['System documentation', 'Project requirements', 'Documentation of key functionalities'],
     github_url: null,
     demo_url: null,
@@ -86,7 +83,6 @@ export const projects: Project[] = [
     description:
       'An Embedded Systems course project: a prototype of a smart parking space detector system with entrance, exit and control room areas. I handled the project documentation.',
     role: 'Project Documentation',
-    technologies: [],
     features: ['System documentation'],
     github_url: null,
     demo_url: null,
