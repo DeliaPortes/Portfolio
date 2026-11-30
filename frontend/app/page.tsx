@@ -156,15 +156,9 @@ export default function Home() {
           <div className="section">
             <h2 className="h2">Resume</h2>
             {!resume ? <p className="mt-8 rounded-md border border-dashed border-line p-6 text-sm text-muted">The resume will be available soon.</p> : (
-              <div className="mt-8 grid gap-8 md:grid-cols-[1fr_1.2fr]">
-                <div>
-                  <p className="max-w-prose text-muted">Open the PDF in your browser or save a copy.</p>
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <a href={resume.file_url} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><Eye size={16} />View resume</a>
-                    <a href={resume.file_url} download="Delia-Portes-Resume.pdf" className="btn btn-outline"><Download size={16} />Download PDF</a>
-                  </div>
-                </div>
-                <iframe src={`${resume.file_url}#view=FitH`} title="Resume preview" loading="lazy" className="hidden h-[34rem] w-full rounded-sm border border-line bg-white md:block" />
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href={resume.file_url} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><Eye size={16} />View resume</a>
+                <a href={resume.file_url} download="Delia-Portes-Resume.pdf" className="btn btn-outline"><Download size={16} />Download PDF</a>
               </div>
             )}
           </div>

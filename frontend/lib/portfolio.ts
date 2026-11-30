@@ -186,6 +186,6 @@ export const education: Education[] = [
 
 export const resume: Resume = {
   file_url: '/seed/resume.pdf',
-  original_name: 'RESUME.pdf',
+  original_name: 'Delia-Portes-Resume.pdf',
   created_at: '2026-01-01',
 };
