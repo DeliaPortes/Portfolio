@@ -116,8 +116,8 @@ export const certifications: Certification[] = [
     issuer: 'TESDA - NRG Info-Tech Institute Inc.',
     date_obtained: 'Dec 2024',
     credential_url: null,
-    file_url: '/seed/tesda-java-nc3.pdf',
-    file_type: 'pdf',
+    file_url: '/seed/tesda-java-nc3.png',
+    file_type: 'image',
   },
   {
     id: 2,
@@ -126,8 +126,8 @@ export const certifications: Certification[] = [
     issuer: 'Cisco Networking Academy - DICT-ITU DTC Initiative',
     date_obtained: '29 Mar 2026',
     credential_url: null,
-    file_url: '/seed/cisco-data-analytics.pdf',
-    file_type: 'pdf',
+    file_url: '/seed/cisco-data-analytics.png',
+    file_type: 'image',
   },
   {
     id: 3,
@@ -136,8 +136,8 @@ export const certifications: Certification[] = [
     issuer: 'Cisco Networking Academy - DICT-ITU DTC Initiative',
     date_obtained: '21 Mar 2026',
     credential_url: null,
-    file_url: '/seed/cisco-digital-safety.pdf',
-    file_type: 'pdf',
+    file_url: '/seed/cisco-digital-safety.png',
+    file_type: 'image',
   },
   {
     id: 4,

@@ -66,7 +66,9 @@ export default function Home() {
               {skillGroups.map((g) => (
                 <div key={g.title} className="border-l-2 border-accent pl-5">
                   <div className="flex items-center gap-2"><g.icon size={18} className="text-accent" /><h3 className="font-medium">{g.title}</h3></div>
-                  <p className="mt-2 text-muted">{g.items.join(', ')}</p>
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
+                    {g.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
                   {g.note && <p className="mt-1 text-sm text-muted">{g.note}</p>}
                 </div>
               ))}

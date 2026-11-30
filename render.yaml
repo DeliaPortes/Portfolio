@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: delia-portes-portfolio
+    name: delia-portes
     runtime: static
     rootDir: frontend
     buildCommand: npm ci && npm run build
