@@ -25,7 +25,7 @@ export const projects: Project[] = [
     subtitle: 'A Digital Academic Monitoring and Communication System',
     description:
       "An academic capstone project designed to help teachers and parents monitor students' academic performance, grades, attendance, and school-related communication.",
-    role: 'System Developer (development and documentation)',
+    role: 'System Developer (contributed to development and documentation)',
     features: [
       'Academic grade monitoring',
       'Attendance monitoring',
@@ -67,9 +67,13 @@ export const projects: Project[] = [
     title: 'SynTrack',
     subtitle: 'BU Polangui CSC Financial Tracking System',
     description:
-      'An academic project developed for financial tracking and management for the BU Polangui CSC. I prepared and organized the project documentation.',
-    role: 'Project Documentation',
-    features: ['System documentation', 'Project requirements', 'Documentation of key functionalities'],
+      'An academic financial tracking and management system project for the BU Polangui CSC. I helped prepare and organize project documentation, then submitted my contributions to our team leader for review.',
+    role: 'Documentation Contributor',
+    features: [
+      'Contributed to system documentation',
+      'Helped document project requirements and key functionalities',
+      'Submitted documentation contributions for team-leader review',
+    ],
     github_url: null,
     demo_url: null,
     sort_order: 3,
@@ -81,9 +85,9 @@ export const projects: Project[] = [
     title: 'Smart Parking Space Detector System',
     subtitle: 'Embedded Systems course project',
     description:
-      'An Embedded Systems course project: a prototype of a smart parking space detector system with entrance, exit and control room areas. I handled the project documentation.',
-    role: 'Project Documentation',
-    features: ['System documentation'],
+      'An Embedded Systems course project featuring a prototype smart parking detector with entrance, exit, and control room areas. I contributed to the project documentation and submitted my work to our team leader for review.',
+    role: 'Documentation Contributor',
+    features: ['Contributed to system documentation', 'Submitted documentation contributions for team-leader review'],
     github_url: null,
     demo_url: null,
     sort_order: 4,
