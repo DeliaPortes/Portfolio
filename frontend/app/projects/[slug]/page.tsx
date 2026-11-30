@@ -1,18 +1,19 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink, Github } from 'lucide-react';
-import { serverApi } from '@/lib/api';
-import type { Project } from '@/types';
+import { projects } from '@/lib/portfolio';
 
-export const revalidate = 60;
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.slug }));
+}
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const p = await serverApi<Project>(`/projects/${params.slug}`);
+  const p = projects.find((project) => project.slug === params.slug);
   return p ? { title: p.title, description: p.subtitle || p.description.slice(0, 150) } : { title: 'Project' };
 }
 
 export default async function ProjectPage({ params }: { params: { slug: string } }) {
-  const p = await serverApi<Project>(`/projects/${params.slug}`);
+  const p = projects.find((project) => project.slug === params.slug);
   if (!p) notFound();
   return (
     <main className="mx-auto max-w-4xl px-5 py-12 sm:px-8">

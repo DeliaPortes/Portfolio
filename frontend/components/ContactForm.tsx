@@ -1,7 +1,6 @@
 'use client';
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
-import { api, ApiError } from '@/lib/api';
 
 const empty = { full_name: '', email: '', subject: '', message: '', website: '' };
 
@@ -26,14 +25,12 @@ export default function ContactForm() {
     setErrors(e);
     if (Object.keys(e).length) return;
     setBusy(true);
-    try {
-      await api('/messages', { method: 'POST', json: f });
-      setF(empty);
-      setStatus({ ok: true, text: 'Message sent. I will reply to your email address.' });
-    } catch (err) {
-      if (err instanceof ApiError) { setErrors(err.errors); setStatus({ ok: false, text: err.message }); }
-      else setStatus({ ok: false, text: 'Something went wrong. Try again.' });
-    } finally { setBusy(false); }
+    const body = `Full name: ${f.full_name}\nEmail: ${f.email}\n\n${f.message}`;
+    const mailto = `mailto:dbp2023-5542-65978@bicol-u.edu.ph?subject=${encodeURIComponent(f.subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+    setF(empty);
+    setStatus({ ok: true, text: 'Your email app should open with the message prepared.' });
+    setBusy(false);
   }
   const field = (k: 'full_name' | 'email' | 'subject', label: string, type = 'text') => (
     <div>

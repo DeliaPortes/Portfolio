@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: delia-portes-portfolio
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: out

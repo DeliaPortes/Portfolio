@@ -2,31 +2,11 @@ import { ArrowUpRight, Download, Eye, FileText, Github, Linkedin, Mail, MapPin }
 import Nav from '@/components/Nav';
 import CertGallery from '@/components/CertGallery';
 import ContactForm from '@/components/ContactForm';
-import { serverApi } from '@/lib/api';
 import { skillGroups } from '@/lib/skills';
-import type { Certification, Education, Experience, Profile, Project, Resume, SocialLink } from '@/types';
+import { certifications, education, experiences, profile as p, projects, resume, socialLinks } from '@/lib/portfolio';
 
-export const revalidate = 60;
-
-export default async function Home() {
-  const [pr, projects, exps, certs, edu, resume] = await Promise.all([
-    serverApi<{ profile: Profile | null; links: SocialLink[] }>('/profile'),
-    serverApi<Project[]>('/projects'),
-    serverApi<Experience[]>('/experience'),
-    serverApi<Certification[]>('/certifications'),
-    serverApi<Education[]>('/education'),
-    serverApi<Resume>('/resume'),
-  ]);
-  const p = pr?.profile;
-  if (!p) {
-    return (
-      <main className="mx-auto max-w-xl px-6 py-32 text-center">
-        <h1 className="font-serif text-3xl">The portfolio is temporarily unavailable</h1>
-        <p className="mt-3 text-muted">The content server did not respond. Refresh in a minute, or email portesdelia447@gmail.com.</p>
-      </main>
-    );
-  }
-  const link = (k: string) => pr?.links.find((l) => l.platform === k)?.url;
+export default function Home() {
+  const link = (k: string) => socialLinks.find((l) => l.platform === k)?.url;
   const gh = link('github'), li = link('linkedin');
 
   return (
@@ -98,7 +78,7 @@ export default async function Home() {
         <section id="projects" className="border-t border-line">
           <div className="section">
             <h2 className="h2">Academic projects</h2>
-            {!projects?.length ? <p className="mt-8 rounded-md border border-dashed border-line p-6 text-sm text-muted">No projects to show yet.</p> : (
+            {!projects.length ? <p className="mt-8 rounded-md border border-dashed border-line p-6 text-sm text-muted">No projects to show yet.</p> : (
               <ul className="mt-10 divide-y divide-line border-y border-line">
                 {projects.map((pj) => (
                   <li key={pj.id}>
@@ -125,9 +105,9 @@ export default async function Home() {
         <section id="experience" className="border-t border-line bg-surface">
           <div className="section">
             <h2 className="h2">Work experience</h2>
-            {!exps?.length ? <p className="mt-8 rounded-md border border-dashed border-line p-6 text-sm text-muted">No experience has been added yet.</p> : (
+            {!experiences.length ? <p className="mt-8 rounded-md border border-dashed border-line p-6 text-sm text-muted">No experience has been added yet.</p> : (
               <ol className="mt-10 space-y-8 border-l border-line pl-6">
-                {exps.map((x) => (
+                {experiences.map((x) => (
                   <li key={x.id} className="relative">
                     <span aria-hidden className="absolute -left-[29px] top-2 h-2.5 w-2.5 rounded-full bg-accent" />
                     <p className="text-sm text-muted">{x.period}{x.location ? `, ${x.location}` : ''}</p>
@@ -146,7 +126,7 @@ export default async function Home() {
         <section id="certifications" className="border-t border-line">
           <div className="section">
             <h2 className="h2">Certifications</h2>
-            <CertGallery certs={certs || []} />
+            <CertGallery certs={certifications} />
           </div>
         </section>
 
@@ -154,9 +134,9 @@ export default async function Home() {
         <section id="education" className="border-t border-line bg-surface">
           <div className="section">
             <h2 className="h2">Education</h2>
-            {!edu?.length ? <p className="mt-8 rounded-md border border-dashed border-line p-6 text-sm text-muted">No education records yet.</p> : (
+            {!education.length ? <p className="mt-8 rounded-md border border-dashed border-line p-6 text-sm text-muted">No education records yet.</p> : (
               <ol className="mt-10 space-y-8 border-l border-line pl-6">
-                {edu.map((e) => (
+                {education.map((e) => (
                   <li key={e.id} className="relative">
                     <span aria-hidden className="absolute -left-[29px] top-2 h-2.5 w-2.5 rounded-full bg-accent" />
                     <p className="text-sm text-muted">{e.period}</p>
@@ -207,7 +187,7 @@ export default async function Home() {
         </section>
       </main>
       <footer className="border-t border-line px-5 py-8 text-center text-sm text-muted">
-        {new Date().getFullYear()} {p.full_name}. <a href="/admin/login" className="hover:text-ink">Admin</a>
+        {new Date().getFullYear()} {p.full_name}.
       </footer>
     </>
   );
