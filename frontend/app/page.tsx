@@ -158,10 +158,12 @@ export default function Home() {
             {!resume ? <p className="mt-8 rounded-md border border-dashed border-line p-6 text-sm text-muted">The resume will be available soon.</p> : (
               <>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <a href={resume.file_url} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><Eye size={16} />View resume</a>
+                  <details>
+                    <summary className="btn btn-primary cursor-pointer list-none"><Eye size={16} />View resume</summary>
+                    <img src={resume.file_url} alt={`${p.full_name} resume`} className="mt-8 w-full max-w-3xl rounded-sm border border-line bg-white shadow-sm" />
+                  </details>
                   <a href={resume.file_url} download={resume.original_name ?? 'Delia-Portes-Resume.png'} className="btn btn-outline"><Download size={16} />Download resume</a>
                 </div>
-                <img src={resume.file_url} alt={`${p.full_name} resume`} loading="lazy" className="mt-8 w-full max-w-3xl rounded-sm border border-line bg-white shadow-sm" />
               </>
             )}
           </div>
